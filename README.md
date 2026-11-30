@@ -1,4 +1,4 @@
-# Wearable Pin
+# Wearable Electronic Pin 👾
 
 Code for the **Wearable Pin Workshop** at **Indie Games x Wearables: Build, Play, Connect**
 (Monday, November 30, Brooklyn, NY).
@@ -78,4 +78,4 @@ Heads up: a board holds one program at a time, so uploading the kitty game repla
 - **Compile error about a library:** make sure **LovyanGFX** is installed, and that the board is set to ESP32S3 Dev Module.
 - **Screen stays dark on battery:** unplug and replug the battery, and check that the plug is the right way around.
 
-Happy making!
+Happy making! 🎮 
