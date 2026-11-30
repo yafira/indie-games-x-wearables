@@ -1,5 +1,5 @@
 /*
-  Cute Hairpin: WIGNYC Wearable Workshop (pastel goth edition)
+  Cute Wearable Pin: WIGNYC Wearable Workshop (pastel goth edition)
   Board: LilyGo T-Display S3
   Library needed: LovyanGFX (install from Arduino Library Manager)
 

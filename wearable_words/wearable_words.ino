@@ -1,5 +1,5 @@
 /*
-  ~*~ HAIRPIN WORDS ~*~
+  ~*~ WEARABLE PIN WORDS ~*~
   WIGNYC Wearable Workshop
   Board: LilyGo T-Display S3
 
@@ -218,7 +218,7 @@ void showScreen() {
 }
 
 
-// ---------- Starts once when the hairpin turns on ----------
+// ---------- Starts once when the wearable pin turns on ----------
 void setup() {
   pinMode(15, OUTPUT);          // turns on power for the screen
   digitalWrite(15, HIGH);
