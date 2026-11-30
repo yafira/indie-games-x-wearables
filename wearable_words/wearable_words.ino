@@ -30,8 +30,9 @@
 struct Word { const char* text; int style; };
 
 // Your words, each with a font style number.
-// Keep each word short (about 10 letters or less).
+// Keep each word short (about 10 letters or less per line).
 // Each line looks like:  {"your word", font number},
+// Want two lines? Put \n where the line breaks, like "build play\nconnect".
 //
 // FONT STYLES:
 //   1 = Bold      (clean and chunky)
@@ -40,14 +41,14 @@ struct Word { const char* text; int style; };
 //   4 = Fancy     (serif, slanted)
 //   5 = Retro     (typewriter)
 const Word words[] = {
+  {"build play\nconnect", 3},
+  {"WIGNYC",     1},
   {"player 1",   2},
   {"level up!",  2},
-  {"indie girl", 3},
+  {"indie dev",  3},
   {"cozy gamer", 3},
   {"pixel pal",  5},
-  {"WIGNYC",     1},
   {"made by me", 3},
-  {"build play", 5},
   {"game dev",   2},
   {"NYC gamer",  1},
   {"super cute", 4},
@@ -165,7 +166,16 @@ void twinkle() {
 // ---------- Pick a font for the current word ----------
 void chooseFont() {
   int style  = words[wordNumber].style;
-  int length = strlen(words[wordNumber].text);
+  const char* text = words[wordNumber].text;
+  int length = strlen(text);
+
+  // If the word has two lines, size the font for the longer line
+  const char* lineBreak = strchr(text, '\n');
+  if (lineBreak != NULL) {
+    int firstLine  = lineBreak - text;
+    int secondLine = strlen(lineBreak + 1);
+    length = (firstLine > secondLine) ? firstLine : secondLine;
+  }
 
   if (style == 2) {
     tft.setFont(&fonts::Orbitron_Light_24);          // gamer
@@ -209,7 +219,19 @@ void showScreen() {
   // Write the word in the middle of the screen
   tft.setTextColor(textColor, background);
   tft.setTextDatum(middle_center);
-  tft.drawString(words[wordNumber].text, 160, 85);
+  const char* text = words[wordNumber].text;
+  const char* lineBreak = strchr(text, '\n');     // is there a line break?
+  if (lineBreak == NULL) {
+    tft.drawString(text, 160, 85);                // one line, in the middle
+  } else {
+    char firstLine[24];                           // two lines, one above the other
+    int count = lineBreak - text;
+    if (count > 23) count = 23;
+    strncpy(firstLine, text, count);
+    firstLine[count] = 0;
+    tft.drawString(firstLine, 160, 62);
+    tft.drawString(lineBreak + 1, 160, 112);
+  }
 
   // The screen was just repainted, so the sparkles start fresh
   for (int i = 0; i < NUM_SPARKLES; i++) {
